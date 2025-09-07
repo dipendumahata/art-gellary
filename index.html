@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Virtual Art Gallery — World's Best Art</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="antialiased text-slate-200 selection:bg-purple-600/30 selection:text-purple-300" style="background-color:#0F172A; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;">
+  <div id="entrance" class="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/70 backdrop-blur-xl">
+    <div class="max-w-3xl mx-auto text-center px-8">
+      <div class="mb-8 opacity-0 translate-y-4 transition-all duration-700" data-animate>
+        <div class="mx-auto w-16 h-16 rounded-xl bg-gradient-to-br from-purple-600 to-purple-400/70 ring-1 ring-white/10 shadow-[0_0_60px_-10px_rgba(124,58,237,0.6)] flex items-center justify-center">
+          <span class="text-2xl font-semibold tracking-tight" style="font-family:'Space Grotesk', Inter, ui-sans-serif;">VA</span>
+        </div>
+      </div>
+      <h1 class="text-4xl md:text-6xl tracking-tight font-semibold opacity-0 translate-y-4 transition-all duration-700 delay-100" data-animate style="font-family:'Space Grotesk', Inter, ui-sans-serif;">
+        Virtual Art Gallery
+      </h1>
+      <p class="mt-5 text-base md:text-lg text-slate-400 max-w-2xl mx-auto opacity-0 translate-y-4 transition-all duration-700 delay-200" data-animate>
+        Explore the world's most iconic art. Filter, compare, and build your personal collection.
+      </p>
+      <div class="mt-10 flex items-center justify-center gap-3 opacity-0 translate-y-4 transition-all duration-700 delay-300" data-animate>
+        <button id="enterBtn" class="group inline-flex items-center gap-3 px-7 py-3.5 rounded-xl text-sm font-medium tracking-tight bg-purple-600/80 hover:bg-purple-500 text-white shadow-[0_0_0_0_rgba(124,58,237,0.0)] hover:shadow-[0_0_50px_-6px_rgba(124,58,237,0.9)] ring-1 ring-white/10 transition-all">
+          <i data-lucide="scan-line" class="w-5 h-5"></i>
+          Enter Gallery
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="app" class="min-h-screen flex flex-col opacity-0">
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-slate-900/60 ring-1 ring-white/10 supports-[backdrop-filter]:bg-slate-900/40">
+      <div class="mx-auto max-w-[1600px] px-4 md:px-6">
+        <div class="h-16 flex items-center justify-between">
+          <div class="flex items-center gap-4">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-purple-600 to-purple-400/70 flex items-center justify-center ring-1 ring-white/10">
+              <span class="text-sm font-semibold tracking-tight" style="font-family:'Space Grotesk', Inter, ui-sans-serif;">VA</span>
+            </div>
+          </div>
+          <div class="flex-1 flex items-center justify-center">
+            <div id="filters" class="hidden md:flex items-center gap-2">
+              <button data-filter="All" class="filter-chip px-3.5 py-2 rounded-lg text-xs font-medium tracking-tight bg-white/5 text-slate-200 ring-1 ring-white/10 hover:ring-purple-500/50 hover:text-white transition-all">All</button>
+              <button data-filter="Classical" class="filter-chip px-3.5 py-2 rounded-lg text-xs font-medium tracking-tight bg-white/5 text-slate-400 ring-1 ring-white/10 hover:ring-purple-500/50 hover:text-white transition-all">Classical</button>
+              <button data-filter="Modern" class="filter-chip px-3.5 py-2 rounded-lg text-xs font-medium tracking-tight bg-white/5 text-slate-400 ring-1 ring-white/10 hover:ring-purple-500/50 hover:text-white transition-all">Modern</button>
+              <button data-filter="Photography" class="filter-chip px-3.5 py-2 rounded-lg text-xs font-medium tracking-tight bg-white/5 text-slate-400 ring-1 ring-white/10 hover:ring-purple-500/50 hover:text-white transition-all">Photography</button>
+              <button data-filter="Surreal" class="filter-chip px-3.5 py-2 rounded-lg text-xs font-medium tracking-tight bg-white/5 text-slate-400 ring-1 ring-white/10 hover:ring-purple-500/50 hover:text-white transition-all">Surreal</button>
+              <button data-filter="Regional" class="filter-chip px-3.5 py-2 rounded-lg text-xs font-medium tracking-tight bg-white/5 text-slate-400 ring-1 ring-white/10 hover:ring-purple-500/50 hover:text-white transition-all">Regional</button>
+              <button data-filter="My Collection" class="filter-chip px-3.5 py-2 rounded-lg text-xs font-medium tracking-tight bg-white/5 text-slate-400 ring-1 ring-white/10 hover:ring-purple-500/50 hover:text-white transition-all">My Collection</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="hidden md:flex items-center gap-3">
+              <div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 ring-1 ring-white/10">
+                <i data-lucide="calendar" class="w-4 h-4 text-slate-400"></i>
+                <input id="yearRange" type="range" min="1400" max="2024" value="2024" class="accent-purple-500 w-36" />
+                <span id="yearValue" class="text-xs text-slate-300 w-10 text-right">2024</span>
+              </div>
+               <button id="uploadOpenBtn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium tracking-tight bg-white/5 hover:bg-white/10 ring-1 ring-white/10">
+                <i data-lucide="upload-cloud" class="w-4 h-4"></i> Upload
+              </button>
+              <button id="compareHeaderBtn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium tracking-tight bg-white/5 hover:bg-white/10 ring-1 ring-white/10 opacity-50" disabled>
+                <i data-lucide="split-square-horizontal" class="w-4 h-4"></i> Compare
+                <span id="compareCount" class="ml-1 px-1.5 py-0.5 rounded bg-purple-600/70 text-[10px] font-medium">0</span>
+              </button>
+            </div>
+            <button id="favoritesNav" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium tracking-tight bg-purple-600/80 hover:bg-purple-500 ring-1 ring-white/10">
+              <i data-lucide="heart" class="w-4 h-4"></i>
+              <span class="hidden md:inline">My Collection</span>
+              <span id="favCount" class="ml-1 px-1.5 py-0.5 rounded bg-white/10 text-[10px]">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-white/5"></div>
+    </header>
+
+    <main class="flex-1">
+      <section class="mx-auto max-w-[1600px] px-4 md:px-6 pt-8">
+        <div class="flex items-end justify-between">
+          <div>
+            <h2 class="text-2xl md:text-3xl tracking-tight font-semibold" style="font-family:'Space Grotesk', Inter, ui-sans-serif;">Gallery Hall</h2>
+            <p class="mt-1 text-sm text-slate-400">Browse iconic art or use the filters to refine your search.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6 md:gap-8 px-4 md:px-6 py-8 mx-auto max-w-[1600px]">
+        
+        <article class="art-card group relative" data-id="c1" data-title="Mona Lisa" data-artist="Leonardo da Vinci" data-year="1506" data-medium="Oil on Poplar Panel" data-category="Classical" data-ambient="#5a4d3c,#a39171">
+          <div class="relative rounded-2xl bg-white/95 text-slate-900 ring-1 ring-slate-200/70 shadow-2xl overflow-hidden transition-all duration-500 hover:shadow-purple-500/20">
+            <div class="relative">
+              <div class="aspect-[3/4] overflow-hidden">
+                <div class="skeleton absolute inset-0 bg-slate-200/50 animate-pulse"></div>
+                <img src="images/Monalisa.png" alt="Mona Lisa" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.04]" />
+              </div>
+            </div>
+            <div class="p-4 md:p-5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-lg md:text-xl tracking-tight font-semibold" style="font-family:'Space Grotesk', Inter, ui-sans-serif;">Mona Lisa</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">Leonardo da Vinci • 1506</p>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                  <button class="favorite-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="heart" class="w-4.5 h-4.5"></i></button>
+                  <button class="compare-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="plus-square" class="w-4.5 h-4.5"></i></button>
+                </div>
+              </div>
+            </div>
+            <button class="open-modal absolute inset-0" aria-label="Open"></button>
+          </div>
+        </article>
+
+        <article class="art-card group relative" data-id="c2" data-title="The Starry Night" data-artist="Vincent van Gogh" data-year="1889" data-medium="Oil on Canvas" data-category="Classical" data-ambient="#1b3a6e,#c8a83a">
+          <div class="relative rounded-2xl bg-white/95 text-slate-900 ring-1 ring-slate-200/70 shadow-2xl overflow-hidden transition-all duration-500 hover:shadow-purple-500/20">
+            <div class="relative">
+              <div class="aspect-[4/3] overflow-hidden">
+                <div class="skeleton absolute inset-0 bg-slate-200/50 animate-pulse"></div>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1200px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" alt="The Starry Night" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.04]" />
+              </div>
+            </div>
+            <div class="p-4 md:p-5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-lg md:text-xl tracking-tight font-semibold" style="font-family:'Space Grotesk', Inter, ui-sans-serif;">The Starry Night</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">Vincent van Gogh • 1889</p>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                  <button class="favorite-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="heart" class="w-4.5 h-4.5"></i></button>
+                  <button class="compare-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="plus-square" class="w-4.5 h-4.5"></i></button>
+                </div>
+              </div>
+            </div>
+            <button class="open-modal absolute inset-0" aria-label="Open"></button>
+          </div>
+        </article>
+
+        <article class="art-card group relative" data-id="c3" data-title="Girl with a Pearl Earring" data-artist="Johannes Vermeer" data-year="1665" data-medium="Oil on Canvas" data-category="Classical" data-ambient="#1a1c1d,#d7b08e">
+          <div class="relative rounded-2xl bg-white/95 text-slate-900 ring-1 ring-slate-200/70 shadow-2xl overflow-hidden transition-all duration-500 hover:shadow-purple-500/20">
+            <div class="relative">
+              <div class="aspect-[3/4] overflow-hidden">
+                <div class="skeleton absolute inset-0 bg-slate-200/50 animate-pulse"></div>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/800px-1665_Girl_with_a_Pearl_Earring.jpg" alt="Girl with a Pearl Earring" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.04]" />
+              </div>
+            </div>
+            <div class="p-4 md:p-5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-lg md:text-xl tracking-tight font-semibold" style="font-family:'Space Grotesk', Inter, ui-sans-serif;">Girl with a Pearl Earring</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">Johannes Vermeer • 1665</p>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                  <button class="favorite-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="heart" class="w-4.5 h-4.5"></i></button>
+                  <button class="compare-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="plus-square" class="w-4.5 h-4.5"></i></button>
+                </div>
+              </div>
+            </div>
+            <button class="open-modal absolute inset-0" aria-label="Open"></button>
+          </div>
+        </article>
+        
+        <article class="art-card group relative" data-id="c4" data-title="The Great Wave" data-artist="Hokusai" data-year="1831" data-medium="Woodblock Print" data-category="Classical" data-ambient="#0d2a4a,#b3d0db">
+          <div class="relative rounded-2xl bg-white/95 text-slate-900 ring-1 ring-slate-200/70 shadow-2xl overflow-hidden transition-all duration-500 hover:shadow-purple-500/20">
+            <div class="relative">
+              <div class="aspect-[16/10] overflow-hidden">
+                <div class="skeleton absolute inset-0 bg-slate-200/50 animate-pulse"></div>
+                <img src="images/The_great_wave.png" alt="The Great Wave" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.04]" />
+              </div>
+            </div>
+            <div class="p-4 md:p-5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-lg md:text-xl tracking-tight font-semibold" style="font-family:'Space Grotesk', Inter, ui-sans-serif;">The Great Wave</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">Hokusai • 1831</p>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                  <button class="favorite-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="heart" class="w-4.5 h-4.5"></i></button>
+                  <button class="compare-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="plus-square" class="w-4.5 h-4.5"></i></button>
+                </div>
+              </div>
+            </div>
+            <button class="open-modal absolute inset-0" aria-label="Open"></button>
+          </div>
+        </article>
+        
+        <article class="art-card group relative" data-id="m1" data-title="Composition VIII" data-artist="Wassily Kandinsky" data-year="1923" data-medium="Oil on Canvas" data-category="Modern" data-ambient="#d2b88e,#2c4866">
+          <div class="relative rounded-2xl bg-white/95 text-slate-900 ring-1 ring-slate-200/70 shadow-2xl overflow-hidden transition-all duration-500 hover:shadow-purple-500/20">
+            <div class="relative">
+              <div class="aspect-[16/10] overflow-hidden">
+                <div class="skeleton absolute inset-0 bg-slate-200/50 animate-pulse"></div>
+                <img src="images/composition.jpg" alt="Composition VIII" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.04]" />
+              </div>
+            </div>
+            <div class="p-4 md:p-5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-lg md:text-xl tracking-tight font-semibold" style="font-family:'Space Grotesk', Inter, ui-sans-serif;">Composition VIII</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">W. Kandinsky • 1923</p>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                  <button class="favorite-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="heart" class="w-4.5 h-4.5"></i></button>
+                  <button class="compare-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="plus-square" class="w-4.5 h-4.5"></i></button>
+                </div>
+              </div>
+            </div>
+            <button class="open-modal absolute inset-0" aria-label="Open"></button>
+          </div>
+        </article>
+
+        <article class="art-card group relative" data-id="m2" data-title="Les Demoiselles d'Avignon" data-artist="Pablo Picasso" data-year="1907" data-medium="Oil on Canvas" data-category="Modern" data-ambient="#af725e,#d1a995">
+          <div class="relative rounded-2xl bg-white/95 text-slate-900 ring-1 ring-slate-200/70 shadow-2xl overflow-hidden transition-all duration-500 hover:shadow-purple-500/20">
+            <div class="relative">
+              <div class="aspect-[1/1] overflow-hidden">
+                <div class="skeleton absolute inset-0 bg-slate-200/50 animate-pulse"></div>
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/4/4c/Les_Demoiselles_d%27Avignon.jpg/1024px-Les_Demoiselles_d%27Avignon.jpg" alt="Les Demoiselles d'Avignon" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.04]" />
+              </div>
+            </div>
+            <div class="p-4 md:p-5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-lg md:text-xl tracking-tight font-semibold" style="font-family:'Space Grotesk', Inter, ui-sans-serif;">Les Demoiselles d'Avignon</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">Pablo Picasso • 1907</p>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                  <button class="favorite-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="heart" class="w-4.5 h-4.5"></i></button>
+                  <button class="compare-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="plus-square" class="w-4.5 h-4.5"></i></button>
+                </div>
+              </div>
+            </div>
+            <button class="open-modal absolute inset-0" aria-label="Open"></button>
+          </div>
+        </article>
+        
+        <article class="art-card group relative" data-id="m3" data-title="Campbell's Soup Cans" data-artist="Andy Warhol" data-year="1962" data-medium="Synthetic Polymer Paint" data-category="Modern" data-ambient="#d42a2d,#f5e5c5">
+          <div class="relative rounded-2xl bg-white/95 text-slate-900 ring-1 ring-slate-200/70 shadow-2xl overflow-hidden transition-all duration-500 hover:shadow-purple-500/20">
+            <div class="relative">
+              <div class="aspect-[16/10] overflow-hidden">
+                <div class="skeleton absolute inset-0 bg-slate-200/50 animate-pulse"></div>
+                <img src="images/Campbell's.jpg" alt="Campbell's Soup Cans" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.04]" />
+              </div>
+            </div>
+            <div class="p-4 md:p-5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-lg md:text-xl tracking-tight font-semibold" style="font-family:'Space Grotesk', Inter, ui-sans-serif;">Campbell's Soup Cans</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">Andy Warhol • 1962</p>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                  <button class="favorite-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="heart" class="w-4.5 h-4.5"></i></button>
+                  <button class="compare-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="plus-square" class="w-4.5 h-4.5"></i></button>
+                </div>
+              </div>
+            </div>
+            <button class="open-modal absolute inset-0" aria-label="Open"></button>
+          </div>
+        </article>
+
+        <article class="art-card group relative" data-id="m4" data-title="The Two Fridas" data-artist="Frida Kahlo" data-year="1939" data-medium="Oil on Canvas" data-category="Modern" data-ambient="#69848f,#b79f80">
+          <div class="relative rounded-2xl bg-white/95 text-slate-900 ring-1 ring-slate-200/70 shadow-2xl overflow-hidden transition-all duration-500 hover:shadow-purple-500/20">
+            <div class="relative">
+              <div class="aspect-[1/1] overflow-hidden">
+                <div class="skeleton absolute inset-0 bg-slate-200/50 animate-pulse"></div>
+                <img src="images/The_Two_Fridas.jpg" alt="The Two Fridas" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.04]" />
+              </div>
+            </div>
+            <div class="p-4 md:p-5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-lg md:text-xl tracking-tight font-semibold" style="font-family:'Space Grotesk', Inter, ui-sans-serif;">The Two Fridas</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">Frida Kahlo • 1939</p>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                  <button class="favorite-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="heart" class="w-4.5 h-4.5"></i></button>
+                  <button class="compare-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="plus-square" class="w-4.5 h-4.5"></i></button>
+                </div>
+              </div>
+            </div>
+            <button class="open-modal absolute inset-0" aria-label="Open"></button>
+          </div>
+        </article>
+
+        <article class="art-card group relative" data-id="p1" data-title="Migrant Mother" data-artist="Dorothea Lange" data-year="1936" data-medium="Gelatin Silver Print" data-category="Photography" data-ambient="#5e5c5a,#a5a299">
+          <div class="relative rounded-2xl bg-white/95 text-slate-900 ring-1 ring-slate-200/70 shadow-2xl overflow-hidden transition-all duration-500 hover:shadow-purple-500/20">
+            <div class="relative">
+              <div class="aspect-[3/4] overflow-hidden">
+                <div class="skeleton absolute inset-0 bg-slate-200/50 animate-pulse"></div>
+                <img src="images/Lange-MigrantMother02.jpg" alt="Migrant Mother" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.04]" />
+              </div>
+            </div>
+            <div class="p-4 md:p-5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-lg md:text-xl tracking-tight font-semibold" style="font-family:'Space Grotesk', Inter, ui-sans-serif;">Migrant Mother</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">Dorothea Lange • 1936</p>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                  <button class="favorite-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="heart" class="w-4.5 h-4.5"></i></button>
+                  <button class="compare-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="plus-square" class="w-4.5 h-4.5"></i></button>
+                </div>
+              </div>
+            </div>
+            <button class="open-modal absolute inset-0" aria-label="Open"></button>
+          </div>
+        </article>
+        
+        <article class="art-card group relative" data-id="p2" data-title="The Tetons and the Snake River" data-artist="Ansel Adams" data-year="1942" data-medium="Silver Print" data-category="Photography" data-ambient="#000000,#ffffff">
+          <div class="relative rounded-2xl bg-white/95 text-slate-900 ring-1 ring-slate-200/70 shadow-2xl overflow-hidden transition-all duration-500 hover:shadow-purple-500/20">
+            <div class="relative">
+              <div class="aspect-[16/10] overflow-hidden">
+                <div class="skeleton absolute inset-0 bg-slate-200/50 animate-pulse"></div>
+                <img src="images/The_Tetons_and_the_Snake_River.jpg" alt="The Tetons and the Snake River" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.04]" />
+              </div>
+            </div>
+            <div class="p-4 md:p-5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-lg md:text-xl tracking-tight font-semibold" style="font-family:'Space Grotesk', Inter, ui-sans-serif;">The Tetons</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">Ansel Adams • 1942</p>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                  <button class="favorite-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="heart" class="w-4.5 h-4.5"></i></button>
+                  <button class="compare-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="plus-square" class="w-4.5 h-4.5"></i></button>
+                </div>
+              </div>
+            </div>
+            <button class="open-modal absolute inset-0" aria-label="Open"></button>
+          </div>
+        </article>
+
+        <article class="art-card group relative" data-id="p3" data-title="Afghan Girl" data-artist="Steve McCurry" data-year="1984" data-medium="Photography" data-category="Photography" data-ambient="#0d6347,#b43f3c">
+          <div class="relative rounded-2xl bg-white/95 text-slate-900 ring-1 ring-slate-200/70 shadow-2xl overflow-hidden transition-all duration-500 hover:shadow-purple-500/20">
+            <div class="relative">
+              <div class="aspect-[3/4] overflow-hidden">
+                <div class="skeleton absolute inset-0 bg-slate-200/50 animate-pulse"></div>
+                <img src="https://upload.wikimedia.org/wikipedia/en/b/b4/Sharbat_Gula.jpg" alt="Afghan Girl" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.04]" />
+              </div>
+            </div>
+            <div class="p-4 md:p-5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-lg md:text-xl tracking-tight font-semibold" style="font-family:'Space Grotesk', Inter, ui-sans-serif;">Afghan Girl</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">Steve McCurry • 1984</p>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                  <button class="favorite-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="heart" class="w-4.5 h-4.5"></i></button>
+                  <button class="compare-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="plus-square" class="w-4.5 h-4.5"></i></button>
+                </div>
+              </div>
+            </div>
+            <button class="open-modal absolute inset-0" aria-label="Open"></button>
+          </div>
+        </article>
+        
+        <article class="art-card group relative" data-id="p4" data-title="Man Jumping the Puddle" data-artist="Henri Cartier-Bresson" data-year="1932" data-medium="Silver Print" data-category="Photography" data-ambient="#262626,#a3a3a3">
+          <div class="relative rounded-2xl bg-white/95 text-slate-900 ring-1 ring-slate-200/70 shadow-2xl overflow-hidden transition-all duration-500 hover:shadow-purple-500/20">
+            <div class="relative">
+              <div class="aspect-[4/3] overflow-hidden">
+                <div class="skeleton absolute inset-0 bg-slate-200/50 animate-pulse"></div>
+                <img src="images/Jumping_the_puddle.jpg" alt="Man Jumping the Puddle" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.04]" />
+              </div>
+            </div>
+            <div class="p-4 md:p-5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-lg md:text-xl tracking-tight font-semibold" style="font-family:'Space Grotesk', Inter, ui-sans-serif;">Jumping the Puddle</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">H. Cartier-Bresson • 1932</p>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                  <button class="favorite-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="heart" class="w-4.5 h-4.5"></i></button>
+                  <button class="compare-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="plus-square" class="w-4.5 h-4.5"></i></button>
+                </div>
+              </div>
+            </div>
+            <button class="open-modal absolute inset-0" aria-label="Open"></button>
+          </div>
+        </article>
+
+        <article class="art-card group relative" data-id="s1" data-title="The Persistence of Memory" data-artist="Salvador Dalí" data-year="1931" data-medium="Oil on Canvas" data-category="Surreal" data-ambient="#3a6071,#c39556">
+          <div class="relative rounded-2xl bg-white/95 text-slate-900 ring-1 ring-slate-200/70 shadow-2xl overflow-hidden transition-all duration-500 hover:shadow-purple-500/20">
+            <div class="relative">
+              <div class="aspect-[4/3] overflow-hidden">
+                <div class="skeleton absolute inset-0 bg-slate-200/50 animate-pulse"></div>
+                <img src="https://upload.wikimedia.org/wikipedia/en/d/dd/The_Persistence_of_Memory.jpg" alt="The Persistence of Memory" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.04]" />
+              </div>
+            </div>
+            <div class="p-4 md:p-5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-lg md:text-xl tracking-tight font-semibold" style="font-family:'Space Grotesk', Inter, ui-sans-serif;">Persistence of Memory</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">Salvador Dalí • 1931</p>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                  <button class="favorite-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="heart" class="w-4.5 h-4.5"></i></button>
+                  <button class="compare-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="plus-square" class="w-4.5 h-4.5"></i></button>
+                </div>
+              </div>
+            </div>
+            <button class="open-modal absolute inset-0" aria-label="Open"></button>
+          </div>
+        </article>
+
+        <article class="art-card group relative" data-id="s2" data-title="The Son of Man" data-artist="René Magritte" data-year="1964" data-medium="Oil on Canvas" data-category="Surreal" data-ambient="#1a5a8a,#3d7d4c">
+          <div class="relative rounded-2xl bg-white/95 text-slate-900 ring-1 ring-slate-200/70 shadow-2xl overflow-hidden transition-all duration-500 hover:shadow-purple-500/20">
+            <div class="relative">
+              <div class="aspect-[3/4] overflow-hidden">
+                <div class="skeleton absolute inset-0 bg-slate-200/50 animate-pulse"></div>
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/e/e5/Magritte_TheSonOfMan.jpg/800px-Magritte_TheSonOfMan.jpg" alt="The Son of Man" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.04]" />
+              </div>
+            </div>
+            <div class="p-4 md:p-5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-lg md:text-xl tracking-tight font-semibold" style="font-family:'Space Grotesk', Inter, ui-sans-serif;">The Son of Man</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">René Magritte • 1964</p>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                  <button class="favorite-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="heart" class="w-4.5 h-4.5"></i></button>
+                  <button class="compare-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="plus-square" class="w-4.5 h-4.5"></i></button>
+                </div>
+              </div>
+            </div>
+            <button class="open-modal absolute inset-0" aria-label="Open"></button>
+          </div>
+        </article>
+        
+        <article class="art-card group relative" data-id="s3" data-title="The Treachery of Images" data-artist="René Magritte" data-year="1929" data-medium="Oil on Canvas" data-category="Surreal" data-ambient="#a08a6d,#e0d4c0">
+          <div class="relative rounded-2xl bg-white/95 text-slate-900 ring-1 ring-slate-200/70 shadow-2xl overflow-hidden transition-all duration-500 hover:shadow-purple-500/20">
+            <div class="relative">
+              <div class="aspect-[16/10] overflow-hidden">
+                <div class="skeleton absolute inset-0 bg-slate-200/50 animate-pulse"></div>
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/b/b9/MagrittePipe.jpg/1280px-MagrittePipe.jpg" alt="The Treachery of Images" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.04]" />
+              </div>
+            </div>
+            <div class="p-4 md:p-5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-lg md:text-xl tracking-tight font-semibold" style="font-family:'Space Grotesk', Inter, ui-sans-serif;">Treachery of Images</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">René Magritte • 1929</p>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                  <button class="favorite-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="heart" class="w-4.5 h-4.5"></i></button>
+                  <button class="compare-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="plus-square" class="w-4.5 h-4.5"></i></button>
+                </div>
+              </div>
+            </div>
+            <button class="open-modal absolute inset-0" aria-label="Open"></button>
+          </div>
+        </article>
+        
+        <article class="art-card group relative" data-id="s4" data-title="Swans Reflecting Elephants" data-artist="Salvador Dalí" data-year="1937" data-medium="Oil on Canvas" data-category="Surreal" data-ambient="#b0997e,#66778f">
+          <div class="relative rounded-2xl bg-white/95 text-slate-900 ring-1 ring-slate-200/70 shadow-2xl overflow-hidden transition-all duration-500 hover:shadow-purple-500/20">
+            <div class="relative">
+              <div class="aspect-[16/10] overflow-hidden">
+                <div class="skeleton absolute inset-0 bg-slate-200/50 animate-pulse"></div>
+                <img src="images/Swans_reflecting_elephants.jpg" alt="Swans Reflecting Elephants" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.04]" />
+              </div>
+            </div>
+            <div class="p-4 md:p-5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-lg md:text-xl tracking-tight font-semibold" style="font-family:'Space Grotesk', Inter, ui-sans-serif;">Swans Reflecting Elephants</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">Salvador Dalí • 1937</p>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                  <button class="favorite-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="heart" class="w-4.5 h-4.5"></i></button>
+                  <button class="compare-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="plus-square" class="w-4.5 h-4.5"></i></button>
+                </div>
+              </div>
+            </div>
+            <button class="open-modal absolute inset-0" aria-label="Open"></button>
+          </div>
+        </article>
+
+        <article class="art-card group relative" data-id="r1" data-title="Krishna and Radha" data-artist="Nihâl Chand" data-year="1750" data-medium="Miniature Painting" data-category="Regional" data-ambient="#4a7a5f,#d3b584">
+          <div class="relative rounded-2xl bg-white/95 text-slate-900 ring-1 ring-slate-200/70 shadow-2xl overflow-hidden transition-all duration-500 hover:shadow-purple-500/20">
+            <div class="relative">
+              <div class="aspect-[3/4] overflow-hidden">
+                <div class="skeleton absolute inset-0 bg-slate-200/50 animate-pulse"></div>
+                <img src="images/Krishna and radha.png" alt="Krishna and Radha" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.05]" />
+              </div>
+            </div>
+            <div class="p-4 md:p-5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-lg md:text-xl tracking-tight font-semibold" style="font-family:'Space Grotesk', Inter, ui-sans-serif;">Krishna and Radha</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">Nihâl Chand • ~1750</p>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                  <button class="favorite-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="heart" class="w-4.5 h-4.5"></i></button>
+                  <button class="compare-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="plus-square" class="w-4.5 h-4.5"></i></button>
+                </div>
+              </div>
+            </div>
+            <button class="open-modal absolute inset-0" aria-label="Open"></button>
+          </div>
+        </article>
+
+        <article class="art-card group relative" data-id="r2" data-title="Aztec Sun Stone" data-artist="Aztec Empire" data-year="1479" data-medium="Basalt Sculpture" data-category="Regional" data-ambient="#9f8d74,#7a6d59">
+          <div class="relative rounded-2xl bg-white/95 text-slate-900 ring-1 ring-slate-200/70 shadow-2xl overflow-hidden transition-all duration-500 hover:shadow-purple-500/20">
+            <div class="relative">
+              <div class="aspect-[1/1] overflow-hidden">
+                <div class="skeleton absolute inset-0 bg-slate-200/50 animate-pulse"></div>
+                <img src="images/Aztec_sun_stone.png" alt="Aztec Sun Stone" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.05]" />
+              </div>
+            </div>
+            <div class="p-4 md:p-5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-lg md:text-xl tracking-tight font-semibold" style="font-family:'Space Grotesk', Inter, ui-sans-serif;">Aztec Sun Stone</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">Aztec Empire • 1479</p>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                  <button class="favorite-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="heart" class="w-4.5 h-4.5"></i></button>
+                  <button class="compare-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="plus-square" class="w-4.5 h-4.5"></i></button>
+                </div>
+              </div>
+            </div>
+            <button class="open-modal absolute inset-0" aria-label="Open"></button>
+          </div>
+        </article>
+
+        <article class="art-card group relative" data-id="r3" data-title="Benin Bronzes" data-artist="Edo People" data-year="1600" data-medium="Bronze Plaque" data-category="Regional" data-ambient="#81573c,#49301f">
+          <div class="relative rounded-2xl bg-white/95 text-slate-900 ring-1 ring-slate-200/70 shadow-2xl overflow-hidden transition-all duration-500 hover:shadow-purple-500/20">
+            <div class="relative">
+              <div class="aspect-[1/1] overflow-hidden">
+                <div class="skeleton absolute inset-0 bg-slate-200/50 animate-pulse"></div>
+                <img src="images/Benin_bronge.jpg" alt="Benin Bronzes" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.04]" />
+              </div>
+            </div>
+            <div class="p-4 md:p-5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-lg md:text-xl tracking-tight font-semibold" style="font-family:'Space Grotesk', Inter, ui-sans-serif;">Benin Bronzes</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">Edo People • ~1600</p>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                  <button class="favorite-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="heart" class="w-4.5 h-4.5"></i></button>
+                  <button class="compare-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="plus-square" class="w-4.5 h-4.5"></i></button>
+                </div>
+              </div>
+            </div>
+            <button class="open-modal absolute inset-0" aria-label="Open"></button>
+          </div>
+        </article>
+
+        <article class="art-card group relative" data-id="r4" data-title="Along the River" data-artist="Zhang Zeduan" data-year="1120" data-medium="Handscroll (Detail)" data-category="Regional" data-ambient="#b7a48b,#8b755b">
+          <div class="relative rounded-2xl bg-white/95 text-slate-900 ring-1 ring-slate-200/70 shadow-2xl overflow-hidden transition-all duration-500 hover:shadow-purple-500/20">
+            <div class="relative">
+              <div class="aspect-[16/10] overflow-hidden">
+                <div class="skeleton absolute inset-0 bg-slate-200/50 animate-pulse"></div>
+                <img src="images/Along_the_river.png" alt="Along the River" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.04]" />
+              </div>
+            </div>
+            <div class="p-4 md:p-5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-lg md:text-xl tracking-tight font-semibold" style="font-family:'Space Grotesk', Inter, ui-sans-serif;">Along the River</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">Zhang Zeduan • ~1120</p>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                  <button class="favorite-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="heart" class="w-4.5 h-4.5"></i></button>
+                  <button class="compare-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-50 ring-1 ring-slate-200 transition-all text-slate-700"><i data-lucide="plus-square" class="w-4.5 h-4.5"></i></button>
+                </div>
+              </div>
+            </div>
+            <button class="open-modal absolute inset-0" aria-label="Open"></button>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <div id="artModal" class="fixed inset-0 z-50 hidden">
+      <div id="modalBackdrop" class="absolute inset-0 bg-slate-950/70 backdrop-blur-xl"></div>
+      <div class="relative h-full w-full flex">
+        <div class="absolute top-0 inset-x-0 px-4 md:px-8 py-4 flex items-center justify-between z-10">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-white/5 ring-1 ring-white/10">
+            <i data-lucide="info" class="w-4 h-4 text-slate-300"></i>
+            <span id="modalTitle" class="text-sm font-medium tracking-tight">Title</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="hidden md:flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-white/5 ring-1 ring-white/10 text-xs">
+              <i data-lucide="zoom-in" class="w-4 h-4 text-slate-300"></i>
+              <input id="zoomRange" type="range" min="1" max="2" step="0.01" value="1" class="accent-purple-500 w-36" />
+              <button id="zoomReset" class="px-2 py-1 rounded bg-white/5 hover:bg-white/10 ring-1 ring-white/10">Reset</button>
+            </div>
+            <button id="modalFavBtn" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-white/10 hover:bg-white/15 ring-1 ring-white/15">
+              <i data-lucide="heart" class="w-5 h-5"></i>
+            </button>
+            <button id="modalCompareBtn" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-white/10 hover:bg-white/15 ring-1 ring-white/15">
+              <i data-lucide="plus-square" class="w-5 h-5"></i>
+            </button>
+            <button id="modalClose" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-purple-600/80 hover:bg-purple-500 ring-1 ring-white/10">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+        <div class="relative flex-1 grid grid-cols-1 md:grid-cols-2 gap-0 md:gap-8 items-center px-4 md:px-10 pt-16 md:pt-0">
+          <div class="col-span-1 flex items-center justify-center">
+            <div class="relative w-full">
+              <div class="h-[46vh] md:h-[78vh] rounded-2xl overflow-hidden ring-1 ring-white/10 bg-black/30">
+                <img id="modalImage" src="" alt="" class="w-full h-full object-contain transition-transform duration-300" />
+              </div>
+            </div>
+          </div>
+          <div class="col-span-1 hidden md:flex">
+            <div class="w-full max-w-lg mx-auto">
+              <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-5">
+                <h3 id="modalMetaTitle" class="text-2xl tracking-tight font-semibold" style="font-family:'Space Grotesk', Inter, ui-sans-serif;">Title</h3>
+                <div class="mt-2 text-sm text-slate-300" id="modalMetaSub">Artist • Year • Medium</div>
+                <div class="mt-4 text-sm text-slate-400 leading-relaxed">
+                  <p id="modalDescription">An immersive piece with dynamic contrasts and layered textures exploring motion and memory.</p>
+                </div>
+                <div class="mt-5 grid grid-cols-2 gap-3 text-xs">
+                  <div class="rounded-lg bg-white/5 ring-1 ring-white/10 p-3">
+                    <div class="text-slate-400">Category</div>
+                    <div id="modalCategory" class="font-medium mt-1">Modern</div>
+                  </div>
+                  <div class="rounded-lg bg-white/5 ring-1 ring-white/10 p-3">
+                    <div class="text-slate-400">Year</div>
+                    <div id="modalYear" class="font-medium mt-1">2021</div>
+                  </div>
+                  <div class="rounded-lg bg-white/5 ring-1 ring-white/10 p-3">
+                    <div class="text-slate-400">Artist</div>
+                    <div id="modalArtist" class="font-medium mt-1">A. Li</div>
+                  </div>
+                  <div class="rounded-lg bg-white/5 ring-1 ring-white/10 p-3">
+                    <div class="text-slate-400">Medium</div>
+                    <div id="modalMedium" class="font-medium mt-1">Digital</div>
+                  </div>
+                </div>
+                <div class="mt-5 flex items-center gap-2 text-slate-400">
+                  <i data-lucide="keyboard" class="w-4 h-4"></i>
+                  <span class="text-xs">Esc to close • ← → navigate</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="collectionView" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xl overflow-y-auto">
+      <div class="absolute inset-0 p-6 md:p-10">
+        <div class="mx-auto max-w-[1400px] h-full flex flex-col">
+          <div class="flex items-center justify-between">
+            <div class="inline-flex items-center gap-3">
+              <i data-lucide="heart" class="w-5 h-5 text-pink-300"></i>
+              <h3 class="text-2xl tracking-tight font-semibold" style="font-family:'Space Grotesk', Inter, ui-sans-serif;">My Collection</h3>
+            </div>
+            <button id="collectionClose" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium tracking-tight bg-white/10 hover:bg-white/15 ring-1 ring-white/15">
+              <i data-lucide="x" class="w-4 h-4"></i> Close
+            </button>
+          </div>
+          <div id="collectionGridHost" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+             <div id="collectionEmptyState" class="hidden col-span-full text-center text-slate-300">
+                <div class="rounded-xl bg-white/5 ring-1 ring-white/10 p-8">No favorites yet. Tap the heart on any artwork.</div>
+             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compareView" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xl">
+      <div class="absolute inset-0 p-4 md:p-8">
+        <div class="mx-auto max-w-[1400px] h-full flex flex-col">
+          <div class="flex items-center justify-between">
+            <div class="inline-flex items-center gap-3">
+              <i data-lucide="split-square-horizontal" class="w-5 h-5 text-purple-300"></i>
+              <h3 class="text-2xl tracking-tight font-semibold" style="font-family:'Space Grotesk', Inter, ui-sans-serif;">Comparison</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="compareClear" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/15 ring-1 ring-white/15"><i data-lucide="trash-2" class="w-4 h-4"></i> Clear</button>
+              <button id="compareClose" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium tracking-tight bg-purple-600/80 hover:bg-purple-500 ring-1 ring-white/10">
+                <i data-lucide="x" class="w-4 h-4"></i> Close
+              </button>
+            </div>
+          </div>
+          <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 flex-1">
+            <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-4 flex flex-col">
+              <div class="relative h-[40vh] md:h-[55vh] rounded-xl overflow-hidden bg-black/30">
+                <img id="compareImgA" src="" alt="" class="w-full h-full object-contain" />
+              </div>
+              <div class="mt-4 grid grid-cols-2 gap-3 text-xs">
+                <div class="rounded-lg bg-white/5 ring-1 ring-white/10 p-3"><div class="text-slate-400">Title</div><div id="compareTitleA" class="font-medium mt-1">—</div></div>
+                <div class="rounded-lg bg-white/5 ring-1 ring-white/10 p-3"><div class="text-slate-400">Artist</div><div id="compareArtistA" class="font-medium mt-1">—</div></div>
+                <div class="rounded-lg bg-white/5 ring-1 ring-white/10 p-3"><div class="text-slate-400">Year</div><div id="compareYearA" class="font-medium mt-1">—</div></div>
+                <div class="rounded-lg bg-white/5 ring-1 ring-white/10 p-3"><div class="text-slate-400">Medium</div><div id="compareMediumA" class="font-medium mt-1">—</div></div>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-4 flex flex-col">
+              <div class="relative h-[40vh] md:h-[55vh] rounded-xl overflow-hidden bg-black/30">
+                <img id="compareImgB" src="" alt="" class="w-full h-full object-contain" />
+              </div>
+              <div class="mt-4 grid grid-cols-2 gap-3 text-xs">
+                <div class="rounded-lg bg-white/5 ring-1 ring-white/10 p-3"><div class="text-slate-400">Title</div><div id="compareTitleB" class="font-medium mt-1">—</div></div>
+                <div class="rounded-lg bg-white/5 ring-1 ring-white/10 p-3"><div class="text-slate-400">Artist</div><div id="compareArtistB" class="font-medium mt-1">—</div></div>
+                <div class="rounded-lg bg-white/5 ring-1 ring-white/10 p-3"><div class="text-slate-400">Year</div><div id="compareYearB" class="font-medium mt-1">—</div></div>
+                <div class="rounded-lg bg-white/5 ring-1 ring-white/10 p-3"><div class="text-slate-400">Medium</div><div id="compareMediumB" class="font-medium mt-1">—</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section id="uploadModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xl">
+       <div class="absolute inset-0 p-6 md:p-10 flex items-center justify-center">
+          <div class="relative w-full max-w-lg">
+             <div class="rounded-2xl bg-slate-800 ring-1 ring-white/10 shadow-2xl p-6 md:p-8">
+                <div class="flex items-center justify-between">
+                   <div class="inline-flex items-center gap-3">
+                      <i data-lucide="upload-cloud" class="w-5 h-5 text-purple-300"></i>
+                      <h3 class="text-2xl tracking-tight font-semibold" style="font-family:'Space Grotesk', Inter, ui-sans-serif;">Upload Your Art</h3>
+                   </div>
+                   <button id="uploadClose" class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-400 hover:bg-white/10">
+                      <i data-lucide="x" class="w-5 h-5"></i>
+                   </button>
+                </div>
+                
+                <p class="mt-2 text-sm text-slate-400">This is a UI mockup. An actual upload requires a server and database. This form does not save data.</p>
+                
+                <form class="mt-6 space-y-4">
+                  <div>
+                    <label class="text-xs font-medium text-slate-300">Art Title</label>
+                    <input type="text" placeholder="e.g. 'The Starry Night'" class="mt-1 block w-full rounded-lg bg-white/5 ring-1 ring-white/10 p-3 text-sm text-white placeholder:text-slate-500" />
+                  </div>
+                  
+                   <div class="grid grid-cols-2 gap-4">
+                      <div>
+                        <label class="text-xs font-medium text-slate-300">Artist</label>
+                        <input type="text" placeholder="e.g. 'Vincent van Gogh'" class="mt-1 block w-full rounded-lg bg-white/5 ring-1 ring-white/10 p-3 text-sm text-white placeholder:text-slate-500" />
+                      </div>
+                       <div>
+                        <label class="text-xs font-medium text-slate-300">Year</label>
+                        <input type="number" placeholder="e.g. '1889'" class="mt-1 block w-full rounded-lg bg-white/5 ring-1 ring-white/10 p-3 text-sm text-white placeholder:text-slate-500" />
+                      </div>
+                   </div>
+                   
+                   <div>
+                    <label class="text-xs font-medium text-slate-300">Category</label>
+                    <select class="mt-1 block w-full rounded-lg bg-white/5 ring-1 ring-white/10 p-3 text-sm text-white appearance-none">
+                       <option>Classical</option>
+                       <option>Modern</option>
+                       <option>Photography</option>
+                       <option>Surreal</option>
+                       <option>Regional</option>
+                    </select>
+                   </div>
+                   
+                   <div>
+                       <label class="text-xs font-medium text-slate-300">Image File</label>
+                       <div class="mt-1 flex justify-center rounded-lg border border-dashed border-white/20 px-6 py-10">
+                          <div class="text-center">
+                             <i data-lucide="image" class="mx-auto h-12 w-12 text-slate-500"></i>
+                             <div class="mt-4 flex text-sm leading-6 text-slate-400">
+                                <p class="pl-1">Click to upload or drag and drop</p>
+                             </div>
+                             <p class="text-xs leading-5 text-slate-500">PNG, JPG, GIF up to 10MB</p>
+                          </div>
+                       </div>
+                    </div>
+                    
+                    <div class="pt-4 flex justify-end">
+                       <button type="button" id="uploadSubmitBtn" class="group inline-flex items-center gap-3 px-7 py-3.5 rounded-xl text-sm font-medium tracking-tight bg-purple-600/80 hover:bg-purple-500 text-white shadow ring-1 ring-white/10 transition-all">
+                         Submit Artwork
+                       </button>
+                    </div>
+                    
+                </form>
+             </div>
+          </div>
+       </div>
+    </section>
+
+  </div>
+
+  <script>
+    // --- UTILITIES ---
+    const $ = (sel, ctx = document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+    const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+    const initIcons = () => {
+      if (window.lucide) lucide.createIcons({ attrs: { "stroke-width": 1.5 } });
+    };
+    const revealAnimated = (root = document) => {
+      $$('[data-animate]', root).forEach((el, i) => {
+        setTimeout(() => {
+          el.classList.remove('opacity-0', 'translate-y-4');
+          el.classList.add('opacity-100', 'translate-y-0');
+        }, 120 * i + 100);
+      });
+    };
+    function hexToRgba(hex, a = 1) {
+      let c = hex.replace('#','');
+      if (c.length === 3) c = c.split('').map(x => x + x).join('');
+      const n = parseInt(c, 16);
+      const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+      return `rgba(${r},${g},${b},${a})`;
+    }
+    function pulse(sel) {
+      const el = $(sel);
+      if (!el) return;
+      el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 260 });
+    }
+    function attachImageLoaders() {
+      $$('article .skeleton').forEach(skel => {
+        const img = skel.nextElementSibling;
+        if (!img) return;
+        const done = () => { skel.style.display = 'none'; };
+        if (img.complete) done();
+        else img.addEventListener('load', done, { once: true });
+      });
+    }
+
+    // --- STATE MANAGEMENT (FAVORITES & COMPARE) ---
+    const FAVORITES_KEY = 'va-favorites';
+    const getFavs = () => JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]');
+    const setFavs = (ids) => localStorage.setItem(FAVORITES_KEY, JSON.stringify(ids));
+    let compareSet = new Set();
+    const compareHeaderBtn = $('#compareHeaderBtn');
+
+    function updateFavButtons() {
+      const favs = new Set(getFavs());
+      $$('.favorite-btn').forEach(btn => {
+        const id = btn.closest('article')?.dataset.id;
+        if (!id) return;
+        const isFav = favs.has(id);
+        btn.classList.toggle('bg-pink-50', isFav);
+        btn.classList.toggle('ring-pink-200', isFav);
+        btn.classList.toggle('text-pink-600', isFav);
+      });
+      $('#favCount').textContent = favs.size;
+    }
+
+    function toggleFavorite(id) {
+      const list = new Set(getFavs());
+      list.has(id) ? list.delete(id) : list.add(id);
+      setFavs([...list]);
+      updateFavButtons();
+      pulse('#favCount');
+      // If we are in collection view, removing a fav should update the view
+      if (!$('#collectionView').classList.contains('hidden')) {
+          buildCollectionView();
+      }
+    }
+
+    function updateCompareUI() {
+      $('#compareCount').textContent = compareSet.size;
+      const isDisabled = compareSet.size !== 2;
+      compareHeaderBtn.disabled = isDisabled;
+      compareHeaderBtn.classList.toggle('opacity-50', isDisabled);
+      
+      $$('.compare-btn').forEach(btn => {
+        const id = btn.closest('article')?.dataset.id;
+        const active = compareSet.has(id);
+        btn.classList.toggle('bg-purple-50', active);
+        btn.classList.toggle('text-purple-700', active);
+        btn.classList.toggle('ring-purple-200', active);
+      });
+      
+      // Auto-open compare view when user selects 2
+      if (compareSet.size === 2) {
+         openCompare();
+      }
+    }
+
+    function toggleCompare(id) {
+      if (compareSet.has(id)) {
+          compareSet.delete(id);
+      } else {
+        if (compareSet.size >= 2) {
+             // If already 2, clear the set and add this new one
+             compareSet.clear();
+        }
+        compareSet.add(id);
+      }
+      updateCompareUI();
+    }
+    
+    function clearCompare() {
+        compareSet.clear();
+        updateCompareUI();
+        closeCompare();
+    }
+
+    // --- MODAL: ART DETAILS ---
+    const modal = $('#artModal');
+    let modalCurrentId = null;
+    function openModalFromArticle(article) {
+      modalCurrentId = article.dataset.id;
+      const title = article.dataset.title;
+      const artist = article.dataset.artist;
+      const year = article.dataset.year;
+      const category = article.dataset.category;
+      const medium = article.dataset.medium;
+      const ambient = article.dataset.ambient || '#7C3AED,#0ea5e9';
+      const img = article.querySelector('img').src;
+
+      $('#modalImage').src = img;
+      $('#modalImage').style.transform = 'scale(1)';
+      $('#zoomRange').value = 1;
+      $('#modalTitle').textContent = title;
+      $('#modalMetaTitle').textContent = title;
+      $('#modalMetaSub').textContent = `${artist} • ${year} • ${medium}`;
+      $('#modalCategory').textContent = category;
+      $('#modalYear').textContent = year;
+      $('#modalArtist').textContent = artist;
+      $('#modalMedium').textContent = medium;
+      $('#modalDescription').textContent = genDescription(category);
+
+      const [c1, c2] = ambient.split(',');
+      $('#modalBackdrop').style.background = `
+        radial-gradient(800px circle at 70% 30%, ${hexToRgba(c1.trim(), 0.28)}, transparent 62%),
+        radial-gradient(1200px circle at 20% 80%, ${hexToRgba(c2.trim(), 0.22)}, transparent 60%),
+        rgba(2,6,23,0.75)
+      `;
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      initIcons();
+      highlightModalButtons();
+    }
+    function closeModal() {
+      modal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      modalCurrentId = null;
+    }
+    function highlightModalButtons() {
+      const favs = new Set(getFavs());
+      const inFav = modalCurrentId && favs.has(modalCurrentId);
+      const inCmp = modalCurrentId && compareSet.has(modalCurrentId);
+      $('#modalFavBtn').classList.toggle('bg-pink-500/30', !!inFav);
+      $('#modalCompareBtn').classList.toggle('bg-purple-500/30', !!inCmp);
+    }
+    function genDescription(cat) {
+      const d = {
+        'Modern': 'A defining piece of modern art, challenging traditional forms and perspectives.',
+        'Photography': 'An iconic photograph capturing a definitive moment in history.',
+        'Surreal': 'A dreamscape from the surrealist movement, bending reality and challenging the subconscious.',
+        'Classical': 'A masterpiece of the classical or renaissance era, demonstrating mastery of form and light.',
+        'Regional': 'A culturally significant piece representing the distinct artistic traditions of its region.'
+      };
+      return d[cat] || d['Modern'];
+    }
+
+    // --- MODAL: MY COLLECTION ---
+    const collectionModal = $('#collectionView');
+    function buildCollectionView() {
+      const gridHost = $('#collectionGridHost');
+      gridHost.innerHTML = ''; // Clear previous
+      const favs = getFavs();
+      
+      if (!favs.length) {
+        $('#collectionEmptyState').classList.remove('hidden');
+        return;
+      }
+      
+      $('#collectionEmptyState').classList.add('hidden');
+      favs.forEach(id => {
+        const card = $(`article[data-id="${id}"]`);
+        if (!card) return;
+        const clone = card.cloneNode(true);
+        gridHost.appendChild(clone);
+      });
+      
+      // Re-wire buttons inside the collection view so they function
+      wireCards(gridHost);
+      updateFavButtons();
+      updateCompareUI();
+      initIcons();
+    }
+
+    // --- MODAL: COMPARE ---
+    const compareModal = $('#compareView');
+    function openCompare() {
+      if (compareSet.size < 2) return;
+      const [a, b] = [...compareSet];
+      const ca = $(`article[data-id="${a}"]`);
+      const cb = $(`article[data-id="${b}"]`);
+      if (!ca || !cb) {
+          console.error("Compare error: Cannot find articles");
+          clearCompare();
+          return;
+      }
+      
+      $('#compareImgA').src = ca.querySelector('img').src;
+      $('#compareTitleA').textContent = ca.dataset.title;
+      $('#compareArtistA').textContent = ca.dataset.artist;
+      $('#compareYearA').textContent = ca.dataset.year;
+      $('#compareMediumA').textContent = ca.dataset.medium;
+
+      $('#compareImgB').src = cb.querySelector('img').src;
+      $('#compareTitleB').textContent = cb.dataset.title;
+      $('#compareArtistB').textContent = cb.dataset.artist;
+      $('#compareYearB').textContent = cb.dataset.year;
+      $('#compareMediumB').textContent = cb.dataset.medium;
+
+      compareModal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+    function closeCompare() {
+      compareModal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+    
+    // --- MODAL: UPLOAD (MOCKUP) ---
+    const uploadModal = $('#uploadModal');
+    function openUploadModal() {
+        uploadModal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        initIcons(); // Ensure icons in new modal are rendered
+    }
+    function closeUploadModal() {
+        uploadModal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+    }
+
+    // --- FILTERS ---
+    function applyFilters() {
+      const activeFilterElement = $('#filters .filter-chip.text-slate-200, #filters .filter-chip.text-white');
+      const activeCat = activeFilterElement ? activeFilterElement.getAttribute('data-filter') : 'All';
+      const year = +$('#yearRange').value;
+      
+      $$('.art-card').forEach(card => {
+        const includeCat = activeCat === 'All' || activeCat === 'My Collection' || card.dataset.category === activeCat;
+        const includeYear = +card.dataset.year <= year;
+        let include = includeCat && includeYear;
+        
+        if (activeCat === 'My Collection') {
+          include = getFavs().includes(card.dataset.id) && includeYear;
+        }
+        card.style.display = include ? 'block' : 'none'; // Use block for grid items
+      });
+    }
+
+    // --- EVENT WIRING ---
+    function wireCards(context = document) {
+        $$('.favorite-btn', context).forEach(btn => {
+            const newBtn = btn.cloneNode(true);
+            btn.parentNode.replaceChild(newBtn, btn);
+            newBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const article = newBtn.closest('article');
+                if (article) toggleFavorite(article.dataset.id);
+            });
+        });
+
+        $$('.compare-btn', context).forEach(btn => {
+            const newBtn = btn.cloneNode(true);
+            btn.parentNode.replaceChild(newBtn, btn);
+            newBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const article = newBtn.closest('article');
+                if (article) toggleCompare(article.dataset.id);
+            });
+        });
+
+        $$('.open-modal', context).forEach(btn => {
+            const newBtn = btn.cloneNode(true);
+            btn.parentNode.replaceChild(newBtn, btn);
+            newBtn.addEventListener('click', (e) => {
+                const article = newBtn.closest('article');
+                if (article) openModalFromArticle(article);
+            });
+        });
+    }
+    
+    function bindKeyboard() {
+      window.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        
+        if (!modal.classList.contains('hidden')) {
+          e.preventDefault(); closeModal(); return;
+        }
+        if (!compareModal.classList.contains('hidden')) {
+          e.preventDefault(); clearCompare(); return;
+        }
+         if (!collectionModal.classList.contains('hidden')) {
+          e.preventDefault(); 
+          collectionModal.classList.add('hidden');
+          document.body.classList.remove('overflow-hidden');
+          return;
+        }
+        if (!uploadModal.classList.contains('hidden')) {
+          e.preventDefault(); closeUploadModal(); return;
+        }
+      });
+    }
+    
+    // --- APP INITIALIZATION ---
+    window.addEventListener('DOMContentLoaded', () => {
+      initIcons();
+      revealAnimated($('#entrance'));
+      bindKeyboard();
+      attachImageLoaders();
+      wireCards(document); // Wire all cards on main page
+      updateFavButtons();
+      updateCompareUI();
+      
+      // Default filter 'All'
+      const allChip = $('#filters .filter-chip[data-filter="All"]');
+      allChip.classList.add('bg-purple-600/80', 'text-white');
+      allChip.classList.remove('text-slate-200');
+      applyFilters();
+
+      // Accessibility
+      $('#favCount')?.setAttribute('aria-live', 'polite');
+      $('#compareCount')?.setAttribute('aria-live', 'polite');
+
+      // --- Entrance ---
+      $('#enterBtn').addEventListener('click', () => {
+        $('#entrance').classList.add('hidden');
+        $('#app').classList.remove('opacity-0');
+      });
+      
+      // --- Modals: Art, Collection, Compare, Upload ---
+      $('#modalClose').addEventListener('click', closeModal);
+      $('#modalBackdrop')?.addEventListener('click', closeModal);
+      $('#favoritesNav').addEventListener('click', () => {
+          buildCollectionView();
+          collectionModal.classList.remove('hidden');
+          document.body.classList.add('overflow-hidden');
+      });
+      $('#collectionClose').addEventListener('click', () => {
+          collectionModal.classList.add('hidden');
+          document.body.classList.remove('overflow-hidden');
+      });
+      compareHeaderBtn.addEventListener('click', openCompare);
+      $('#compareClose').addEventListener('click', clearCompare); // Close button should also clear the set
+      $('#compareClear').addEventListener('click', clearCompare);
+      
+      $('#uploadOpenBtn').addEventListener('click', openUploadModal);
+      $('#uploadClose').addEventListener('click', closeUploadModal);
+      $('#uploadSubmitBtn').addEventListener('click', (e) => {
+         e.preventDefault();
+         alert('This is a demo form. No data will be saved.');
+         closeUploadModal();
+      });
+
+      // --- Modal Controls (Favorite/Compare) ---
+      $('#modalFavBtn').addEventListener('click', () => {
+        if (modalCurrentId) toggleFavorite(modalCurrentId);
+        highlightModalButtons();
+      });
+      $('#modalCompareBtn').addEventListener('click', () => {
+        if (modalCurrentId) toggleCompare(modalCurrentId);
+        highlightModalButtons();
+      });
+      $('#zoomRange').addEventListener('input', (e) => {
+        $('#modalImage').style.transform = `scale(${+e.target.value})`;
+      });
+      $('#zoomReset').addEventListener('click', () => {
+        $('#zoomRange').value = 1; $('#modalImage').style.transform = 'scale(1)';
+      });
+
+      // --- Filters ---
+      $('#yearRange').addEventListener('input', (e) => {
+        $('#yearValue').textContent = e.target.value;
+        applyFilters();
+      });
+      $$('#filters .filter-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          $$('#filters .filter-chip').forEach(c => {
+              c.classList.replace('text-slate-200','text-slate-400');
+              c.classList.remove('bg-purple-600/80','text-white');
+          });
+          chip.classList.add('bg-purple-600/80');
+          chip.classList.replace('text-slate-400','text-white');
+          applyFilters();
+        });
+      });
+
+      // --- Modal Arrow Key Navigation ---
+      window.addEventListener('keydown', (e) => {
+        if (modal.classList.contains('hidden') || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+        
+        e.preventDefault();
+        const visible = $$('.art-card').filter(el => el.style.display !== 'none');
+        if (!visible.length || !modalCurrentId) return;
+        
+        const idx = visible.findIndex(el => el.dataset.id === modalCurrentId);
+        const delta = e.key === 'ArrowRight' ? 1 : -1;
+        const nextIndex = clamp(idx + delta, 0, visible.length - 1);
+        
+        if (idx === nextIndex) return; // At start or end
+        const next = visible[nextIndex];
+        if (next) openModalFromArticle(next);
+      });
+      
+      // Removed Tour functionality as it's not compatible with the grid/modal flow
+      $('#startTourFromLanding')?.remove();
+      $('#tourBtn')?.remove();
+      
+      initIcons(); // Final icon render
+    });
+  </script>
+</body>
+</html>
